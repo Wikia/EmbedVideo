@@ -11,10 +11,10 @@
 
 namespace EmbedVideo;
 
-use File;
-use FSFile;
-use MediaHandler;
+use MediaWiki\FileRepo\File\File;
+use MediaWiki\Media\MediaHandler;
 use MediaWiki\Parser\Parser;
+use Wikimedia\FileBackend\FSFile\FSFile;
 
 class AudioHandler extends MediaHandler {
 	/**
@@ -217,7 +217,7 @@ class AudioHandler extends MediaHandler {
 		] = $this->getFFProbeResult( $file, "a:0" );
 
 		if ( $format === false || $stream === false ) {
-			return parent::getGeneralShortDesc( $file );
+			return parent::getGeneralShortDesc( $file, $this->getLanguage() );
 		}
 
 		return wfMessage(
@@ -242,7 +242,7 @@ class AudioHandler extends MediaHandler {
 		] = $this->getFFProbeResult( $file, "a:0" );
 
 		if ( $format === false || $stream === false ) {
-			return parent::getGeneralLongDesc( $file );
+			return parent::getGeneralLongDesc( $file, $this->getLanguage() );
 		}
 
 		$extension = pathinfo( $file->getLocalRefPath(), PATHINFO_EXTENSION );

@@ -1,11 +1,12 @@
 <?php
 
 use EmbedVideo\VideoService;
-use MediaWiki\Hook\ParserFirstCallInitHook;
-use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Output\Hook\BeforePageDisplayHook;
+use MediaWiki\Parser\Hook\ParserFirstCallInitHook;
 use MediaWiki\Parser\Parser;
+use MediaWiki\Parser\PPFrame;
 use MediaWiki\Parser\Sanitizer;
 use MediaWiki\Xml\Xml;
 

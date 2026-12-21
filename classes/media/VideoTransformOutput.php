@@ -11,9 +11,9 @@
 
 namespace EmbedVideo;
 
-use File;
-use MediaTransformOutput;
+use MediaWiki\FileRepo\File\File;
 use MediaWiki\Html\Html;
+use MediaWiki\Media\MediaTransformOutput;
 
 class VideoTransformOutput extends MediaTransformOutput {
 	/**

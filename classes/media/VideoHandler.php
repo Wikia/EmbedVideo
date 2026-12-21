@@ -11,7 +11,7 @@
 
 namespace EmbedVideo;
 
-use File;
+use MediaWiki\FileRepo\File\File;
 
 class VideoHandler extends AudioHandler {
 	/**
@@ -175,7 +175,7 @@ class VideoHandler extends AudioHandler {
 		] = $this->getFFProbeResult( $file );
 
 		if ( $format === false || $stream === false ) {
-			return parent::getGeneralShortDesc( $file );
+			return parent::getGeneralShortDesc( $file, $this->getLanguage() );
 		}
 
 		return wfMessage(
@@ -202,7 +202,7 @@ class VideoHandler extends AudioHandler {
 		] = $this->getFFProbeResult( $file );
 
 		if ( $format === false || $stream === false ) {
-			return parent::getGeneralLongDesc( $file );
+			return parent::getGeneralLongDesc( $file, $this->getLanguage() );
 		}
 
 		$extension = pathinfo( $file->getLocalRefPath(), PATHINFO_EXTENSION );

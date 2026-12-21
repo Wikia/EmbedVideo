@@ -11,9 +11,9 @@
 
 namespace EmbedVideo;
 
-use File;
-use FSFile;
+use MediaWiki\FileRepo\File\File;
 use MediaWiki\MediaWikiServices;
+use Wikimedia\FileBackend\FSFile\FSFile;
 use Wikimedia\LightweightObjectStore\ExpirationAwareness;
 
 class FFProbe {
