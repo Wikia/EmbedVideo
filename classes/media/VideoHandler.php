@@ -141,7 +141,7 @@ class VideoHandler extends AudioHandler {
 	 * @return string Dimensions
 	 */
 	public function getDimensionsString( $file ): string {
-		global $wgLang;
+		$lang = $this->getLanguage();
 
 		[
 			'stream' => $stream,
@@ -154,10 +154,10 @@ class VideoHandler extends AudioHandler {
 
 		return wfMessage(
 			'ev_video_short_desc',
-			$wgLang->formatTimePeriod( $format->getDuration() ),
+			$lang->formatTimePeriod( $format->getDuration() ),
 			$stream->getWidth(),
 			$stream->getHeight()
-		)->text();
+		)->inLanguage( $lang )->text();
 	}
 
 	/**
@@ -167,7 +167,7 @@ class VideoHandler extends AudioHandler {
 	 * @return string
 	 */
 	public function getShortDesc( $file ): string {
-		global $wgLang;
+		$lang = $this->getLanguage();
 
 		[
 			'stream' => $stream,
@@ -175,16 +175,16 @@ class VideoHandler extends AudioHandler {
 		] = $this->getFFProbeResult( $file );
 
 		if ( $format === false || $stream === false ) {
-			return parent::getGeneralShortDesc( $file, $this->getLanguage() );
+			return parent::getGeneralShortDesc( $file, $lang );
 		}
 
 		return wfMessage(
 			'ev_video_short_desc',
-			$wgLang->formatTimePeriod( $format->getDuration() ),
+			$lang->formatTimePeriod( $format->getDuration() ),
 			$stream->getWidth(),
 			$stream->getHeight(),
-			$wgLang->formatSize( $file->getSize() )
-		)->text();
+			$lang->formatSize( $file->getSize() )
+		)->inLanguage( $lang )->text();
 	}
 
 	/**
@@ -194,7 +194,7 @@ class VideoHandler extends AudioHandler {
 	 * @return string
 	 */
 	public function getLongDesc( $file ): string {
-		global $wgLang;
+		$lang = $this->getLanguage();
 
 		[
 			'stream' => $stream,
@@ -202,7 +202,7 @@ class VideoHandler extends AudioHandler {
 		] = $this->getFFProbeResult( $file );
 
 		if ( $format === false || $stream === false ) {
-			return parent::getGeneralLongDesc( $file, $this->getLanguage() );
+			return parent::getGeneralLongDesc( $file, $lang );
 		}
 
 		$extension = pathinfo( $file->getLocalRefPath(), PATHINFO_EXTENSION );
@@ -211,10 +211,10 @@ class VideoHandler extends AudioHandler {
 			'ev_video_long_desc',
 			strtoupper( $extension ),
 			$stream->getCodecName(),
-			$wgLang->formatTimePeriod( $format->getDuration() ),
+			$lang->formatTimePeriod( $format->getDuration() ),
 			$stream->getWidth(),
 			$stream->getHeight(),
-			$wgLang->formatBitrate( $format->getBitRate() )
-		)->text();
+			$lang->formatBitrate( $format->getBitRate() )
+		)->inLanguage( $lang )->text();
 	}
 }
